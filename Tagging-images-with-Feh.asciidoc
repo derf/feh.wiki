@@ -2,9 +2,12 @@ Here's what I use to tag jpg images with exiv2 and dmenu, using Exif.Photo.UserC
 
 Install dmenu and exiv2
 
-The shell-script image-metadata.sh does the actual work, we tell feh to use it for two actions and the info: 
-* edit-comment and 
-* edit-tags.
+The shell-script image-metadata.sh does the actual work, we tell feh to use it for two actions and the info:
+
+* edit-comment as action1 for editing the comment 
+
+* edit-tags as action2 for editing the tags
+
 * show for --info
 
 I put the following into my .bashrc
