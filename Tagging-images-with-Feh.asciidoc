@@ -17,7 +17,7 @@ I put the following into my .bashrc
 alias feh="feh --action1 \;\"image-metadata.sh edit-comment %f\" --action2 \;\"image-metadata.sh edit-tags %f\" --info \"image-metadata.sh show %f\" "
 ----
 
-The file @image-metadata.sh@ is as follows:
+The file image-metadata.sh is as follows:
 
 .image-metadata.sh
 ----
