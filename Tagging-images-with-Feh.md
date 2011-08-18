@@ -1,26 +1,24 @@
-Here's what I use to tag jpg images with exiv2 and dmenu, using Exif.Photo.UserComment and Iptc.Application2.Keywords:
+Here's what I use to tag jpg images with **exiv2** and **dmenu**, using `Exif.Photo.UserComment` and `Iptc.Application2.Keywords`:
 
-Install dmenu and exiv2
+## Install dmenu and exiv2
 
-The shell-script image-metadata.sh does the actual work, we tell feh to use it for two actions and the info:
+The shell-script `image-metadata.sh` does the actual work, we tell feh to use it for two actions and the info:
 
-* edit-comment as action1 for editing the comment 
+ * edit-comment as action1 for editing the comment
+ * edit-tags as action2 for editing the tags
+ * show for `--info`
 
-* edit-tags as action2 for editing the tags
+## Files
 
-* show for --info
+### .bashrc
 
-I put the following into my .bashrc
-    
-..bashrc
-----
-alias feh="feh --action1 \;\"image-metadata.sh edit-comment %f\" --action2 \;\"image-metadata.sh edit-tags %f\" --info \"image-metadata.sh show %f\" "
-----
+```bash
+alias feh='feh --action1 ";image-metadata.sh edit-comment %f" --action2 ";image-metadata.sh edit-tags %f" --info "image-metadata.sh show %f"'
+```
 
-The file image-metadata.sh is as follows:
+### image-metadata.sh
 
-.image-metadata.sh
-----
+```bash
 #!/bin/bash
 if [ $# -lt 2 ]
 then
@@ -88,4 +86,4 @@ then
     echo
     rm /tmp/._image_keywords.txt
 fi
-----
+```
